@@ -10,19 +10,19 @@ This file lists the licenses of third-party dependencies used by Wallet Recovery
 | github.com/mr-tron/base58 | v1.2.0 | MIT | https://github.com/mr-tron/base58/blob/master/LICENSE |
 | github.com/spf13/cobra | v1.9.1 | Apache-2.0 | https://github.com/spf13/cobra/blob/main/LICENSE.txt |
 | github.com/spf13/viper | v1.20.1 | MIT | https://github.com/spf13/viper/blob/master/LICENSE |
-| golang.org/x/crypto | v0.41.0 | MIT | https://cs.opensource.google/go/x/crypto/+/refs/tags/v0.41.0:LICENSE |
-| golang.org/x/term | v0.34.0 | MIT | https://cs.opensource.google/go/x/term/+/refs/tags/v0.34.0:LICENSE |
+| golang.org/x/crypto | v0.59.0 | BSD-3-Clause | [License](vendor/golang.org/x/crypto/LICENSE) |
+| golang.org/x/term | v0.48.0 | BSD-3-Clause | [License](vendor/golang.org/x/term/LICENSE) |
 | filippo.io/edwards25519 | v1.1.0 | MIT | https://github.com/FiloSottile/edwards25519/blob/main/LICENSE |
 | github.com/ethereum/go-ethereum | v1.16.8 | LGPL-3.0 | https://github.com/ethereum/go-ethereum/blob/master/COPYING.LESSER |
-| gitlab.com/Blockdaemon/go-tsm-sdkv2/v70 | v70.1.0 | Apache-2.0 | https://gitlab.com/Blockdaemon/go-tsm-sdkv2 |
-| github.com/consensys/gnark-crypto | v0.18.1 | Apache-2.0 | https://github.com/Consensys/gnark-crypto/blob/master/LICENSE |
+| gitlab.com/Blockdaemon/go-tsm-sdkv2/v70 | v70.2.12 | Proprietary | [Evaluation License Notice](vendor/gitlab.com/Blockdaemon/go-tsm-sdkv2/v70/LICENSE) |
+| github.com/consensys/gnark-crypto | v0.22.0 | Apache-2.0 | https://github.com/Consensys/gnark-crypto/blob/master/LICENSE |
 | github.com/decred/dcrd/dcrec/secp256k1/v4 | v4.4.0 | ISC | https://github.com/decred/dcrd/blob/master/dcrec/secp256k1/LICENSE |
 | github.com/gtank/merlin | v0.1.1 | MIT | https://github.com/gtank/merlin/blob/master/LICENSE |
 | github.com/gtank/ristretto255 | v0.1.2 | MIT | https://github.com/gtank/ristretto255/blob/master/LICENSE |
 | github.com/holiman/uint256 | v1.3.2 | MIT | https://github.com/holiman/uint256/blob/master/LICENSE |
 | github.com/mimoo/StrobeGo | v0.0.0-20220103164710-9a04d6ca976b | Apache-2.0 | https://github.com/mimoo/StrobeGo/blob/master/LICENSE |
 | github.com/gorilla/mux | v1.8.1 | MIT | https://github.com/gorilla/mux/blob/master/LICENSE |
-| github.com/bits-and-blooms/bitset | v1.22.0 | MIT | https://github.com/bits-and-blooms/bitset/blob/master/LICENSE |
+| github.com/bits-and-blooms/bitset | v1.30.0 | BSD-3-Clause | [License](vendor/github.com/bits-and-blooms/bitset/LICENSE) |
 | go.uber.org/multierr | v1.11.0 | MIT | https://github.com/uber-go/multierr/blob/master/LICENSE.txt |
 | github.com/ProjectZKM/Ziren | v0.0.0-20251001021608-1fe7b43fc4d6 | Apache-2.0, MIT | https://github.com/ProjectZKM/Ziren/blob/main/LICENSE-APACHE |
 
@@ -40,21 +40,16 @@ This file lists the licenses of third-party dependencies used by Wallet Recovery
 | github.com/subosito/gotenv | v1.6.0 | MIT | https://github.com/subosito/gotenv/blob/master/LICENSE |
 | github.com/fsnotify/fsnotify | v1.9.0 | MIT | https://github.com/fsnotify/fsnotify/blob/main/LICENSE |
 | go.uber.org/atomic | v1.7.0 | MIT | https://github.com/uber-go/atomic/blob/master/LICENSE.txt |
-| golang.org/x/sync | v0.16.0 | MIT | https://cs.opensource.google/go/x/sync/+/refs/tags/v0.16.0:LICENSE |
-| golang.org/x/sys | v0.36.0 | MIT | https://cs.opensource.google/go/x/sys/+/refs/tags/v0.36.0:LICENSE |
-| golang.org/x/text | v0.28.0 | MIT | https://cs.opensource.google/go/x/text/+/refs/tags/v0.28.0:LICENSE |
+| golang.org/x/sync | v0.25.0 | BSD-3-Clause | [License](vendor/golang.org/x/sync/LICENSE) |
+| golang.org/x/sys | v0.50.0 | BSD-3-Clause | [License](vendor/golang.org/x/sys/LICENSE) |
+| golang.org/x/text | v0.44.0 | BSD-3-Clause | [License](vendor/golang.org/x/text/LICENSE) |
 | gopkg.in/yaml.v3 | v3.0.1 | MIT | https://github.com/go-yaml/yaml/blob/v3/LICENSE |
 
 ---
 
-## License Compatibility
+## Blockdaemon TSM SDK
 
-All dependencies are compatible with the Apache 2.0 license of this project:
-
-- **MIT License**: Fully compatible with Apache 2.0
-- **Apache-2.0 License**: Same as project license
-- **ISC License**: Fully compatible with Apache 2.0
-- **LGPL-3.0 License**: Compatible (go-ethereum is used as a library)
+The SDK includes an [Evaluation License Notice](vendor/gitlab.com/Blockdaemon/go-tsm-sdkv2/v70/LICENSE). Confirm the applicable license terms before distribution.
 
 ## Notes
 
