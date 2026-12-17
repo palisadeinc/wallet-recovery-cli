@@ -10,7 +10,7 @@ import (
 	"github.com/palisadeinc/wallet-recovery-cli/cmd/decrypt"
 	"github.com/palisadeinc/wallet-recovery-cli/cmd/generate"
 	"github.com/palisadeinc/wallet-recovery-cli/cmd/print_address"
-	"github.com/palisadeinc/wallet-recovery-cli/cmd/recover"
+	recovercmd "github.com/palisadeinc/wallet-recovery-cli/cmd/recover"
 	"github.com/palisadeinc/wallet-recovery-cli/cmd/validate_key"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
@@ -48,7 +48,7 @@ func init() {
 	// Add version flag
 	rootCmd.Flags().BoolP("version", "v", false, "Print version information")
 
-	rootCmd.AddCommand(recover.Cmd)
+	rootCmd.AddCommand(recovercmd.Cmd)
 	rootCmd.AddCommand(generate.Cmd)
 	rootCmd.AddCommand(decrypt.Cmd)
 	rootCmd.AddCommand(print_address.Cmd)
