@@ -209,3 +209,25 @@ jobs:
           asset_path: sbom.cyclonedx.json
           asset_name: sbom.cyclonedx.json
           asset_content_type: application/json
+
+  recovery-vectors:
+    name: Recovery public vectors
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Check independent derivation and CLI output without secrets
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-cryptography python3-nacl python3-pycryptodome
+          mkdir "$RUNNER_TEMP/bin"
+          CGO_ENABLED=0 go build -mod=vendor -trimpath -o "$RUNNER_TEMP/bin/recovery" ./main.go
+          docker build --network=none -t recovery-vectors -f .github/recovery/Dockerfile "$RUNNER_TEMP/bin"
+          CLI_IMAGE=recovery-vectors /usr/bin/python3 -B -m unittest discover -s .github/recovery

@@ -1,0 +1,113 @@
+name: Verify recovery
+run-name: Verify recovery for ${{ github.event.workflow_run.head_sha }}
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions: {}
+
+env:
+  CANDIDATE: ${{ github.event.workflow_run.head_sha }}
+
+jobs:
+  pending:
+    if: >-
+      github.event.workflow_run.workflow_id == 158958204 &&
+      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.event == 'pull_request' ||
+       (github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main'))
+    runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
+    steps:
+      - name: Mark candidate pending
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$CANDIDATE" --silent \
+            -f context='Wallet recovery' -f state=pending \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  build:
+    needs: pending
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: Build only the candidate CLI on a runner without fixture access
+        run: |
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          CGO_ENABLED=0 GOWORK=off go build -mod=vendor -trimpath -o "$RUNNER_TEMP/recovery" ./main.go
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: recovery-candidate
+          path: ${{ runner.temp }}/recovery
+          retention-days: 1
+          overwrite: true
+          if-no-files-found: error
+
+  verify:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: recovery-dev
+    permissions:
+      contents: read
+    steps:
+      # workflow_run pins github.sha to the default branch, even for PRs.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: .github/recovery
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: recovery-candidate
+          path: ${{ runner.temp }}/candidate
+      - name: Prepare offline image and test trusted verifier
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-cryptography python3-nacl python3-pycryptodome
+          mkdir "$RUNNER_TEMP/image"
+          install -m 0555 "$RUNNER_TEMP/candidate/recovery" "$RUNNER_TEMP/image/recovery"
+          docker build --network=none -t recovery-test -f .github/recovery/Dockerfile "$RUNNER_TEMP/image"
+          CLI_IMAGE=recovery-test /usr/bin/python3 -B -m unittest discover -s .github/recovery
+      - name: Verify all stored recoveries
+        env:
+          WR44_RSA_1: ${{ secrets.WR44_RSA_1 }}
+          WR44_RSA_2: ${{ secrets.WR44_RSA_2 }}
+          WR44_RSA_3: ${{ secrets.WR44_RSA_3 }}
+        run: |
+          if ! /usr/bin/python3 -B .github/recovery/verify.py recovery-test >/dev/null 2>&1; then
+            echo "Recovery verification failed"
+            exit 1
+          fi
+          echo "All 12 recoveries matched the platform snapshot"
+
+  report:
+    needs: [pending, build, verify]
+    if: always() && needs.pending.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      statuses: write
+    steps:
+      - name: Report result on the exact candidate commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ needs.verify.result == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$CANDIDATE" --silent \
+            -f context='Wallet recovery' -f state="$STATE" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
