@@ -2,6 +2,9 @@
 ## explicit; go 1.24.0
 filippo.io/edwards25519
 filippo.io/edwards25519/field
+# github.com/0xPolygonHermez/zisk/ziskasm/lang/go v0.0.0-20261103142117-f557332704da
+## explicit; go 1.22
+github.com/0xPolygonHermez/zisk/ziskasm/lang/go
 # github.com/ProjectZKM/Ziren/crates/go-runtime/zkvm_runtime v0.0.0-20260208002143-2551aa251e34
 ## explicit; go 1.24.0
 github.com/ProjectZKM/Ziren/crates/go-runtime/zkvm_runtime
@@ -12,8 +15,8 @@ github.com/bits-and-blooms/bitset
 ## explicit; go 1.23.2
 github.com/btcsuite/btcd/chaincfg
 github.com/btcsuite/btcd/wire
-# github.com/btcsuite/btcd/btcec/v2 v2.5.0
-## explicit; go 1.25
+# github.com/btcsuite/btcd/btcec/v2 v2.5.1
+## explicit; go 1.26.10
 github.com/btcsuite/btcd/btcec/v2
 # github.com/btcsuite/btcd/btcutil v1.2.0
 ## explicit; go 1.23.2
@@ -41,7 +44,7 @@ github.com/consensys/gnark-crypto/utils/cpu
 ## explicit; go 1.17
 github.com/decred/dcrd/dcrec/secp256k1/v4
 github.com/decred/dcrd/dcrec/secp256k1/v4/ecdsa
-# github.com/ethereum/go-ethereum v1.17.6
+# github.com/ethereum/go-ethereum v1.17.11
 ## explicit; go 1.25.0
 github.com/ethereum/go-ethereum/common
 github.com/ethereum/go-ethereum/common/hexutil
@@ -86,7 +89,7 @@ github.com/kcalvinalvin/anet
 # github.com/mimoo/StrobeGo v0.0.0-20220103164710-9a04d6ca976b
 ## explicit; go 1.17
 github.com/mimoo/StrobeGo/strobe
-# github.com/mr-tron/base58 v1.3.0
+# github.com/mr-tron/base58 v1.3.1
 ## explicit; go 1.11
 github.com/mr-tron/base58
 # github.com/pelletier/go-toml/v2 v2.2.4
@@ -161,7 +164,7 @@ gitlab.com/Blockdaemon/go-tsm-sdkv2/v70/tsm
 # go.yaml.in/yaml/v3 v3.0.6
 ## explicit; go 1.16
 go.yaml.in/yaml/v3
-# golang.org/x/crypto v0.59.0
+# golang.org/x/crypto v0.61.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/blake2b
 golang.org/x/crypto/cryptobyte
@@ -173,16 +176,16 @@ golang.org/x/crypto/sha3
 # golang.org/x/sync v0.25.0
 ## explicit; go 1.26.0
 golang.org/x/sync/errgroup
-# golang.org/x/sys v0.50.0
+# golang.org/x/sys v0.51.0
 ## explicit; go 1.26.0
 golang.org/x/sys/cpu
 golang.org/x/sys/plan9
 golang.org/x/sys/unix
 golang.org/x/sys/windows
-# golang.org/x/term v0.48.0
+# golang.org/x/term v0.49.0
 ## explicit; go 1.26.0
 golang.org/x/term
-# golang.org/x/text v0.44.0
+# golang.org/x/text v0.45.0
 ## explicit; go 1.26.0
 golang.org/x/text/encoding
 golang.org/x/text/encoding/internal
